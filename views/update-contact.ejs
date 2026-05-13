@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Update Contact</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varela+Round" />
+
+  <link rel="stylesheet" href="/contact.css" />
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a href="/" class="navbar-brand text-uppercase">
+        <strong>Contact Application</strong>
+      </a>
+    </div>
+  </nav>
+
+  <main class="py-5">
+
+    <div class="container">
+
+      <div class="row justify-content-md-center">
+
+        <div class="col-md-8">
+
+          <div class="card">
+
+            <div class="card-header card-title">
+              <strong>Update Contact</strong>
+            </div>
+
+            <form
+              action="/update-contact/<%= contact._id %>"
+              method="post"
+              enctype="multipart/form-data"
+            >
+
+              <div class="card-body">
+
+                <div class="text-center mb-4">
+
+                  <img
+                    src="/uploads/<%= contact.profileImage %>"
+                    width="120"
+                    height="120"
+                    class="rounded-circle border"
+                    style="object-fit: cover;"
+                  >
+
+                </div>
+
+                <h4 class="mb-3">Personal Information</h4>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    First Name
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <input
+                      type="text"
+                      name="first_name"
+                      class="form-control"
+                      value="<%= contact.first_name %>"
+                    />
+
+                  </div>
+
+                </div>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    Last Name
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <input
+                      type="text"
+                      name="last_name"
+                      class="form-control"
+                      value="<%= contact.last_name %>"
+                    />
+
+                  </div>
+
+                </div>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    Age
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <input
+                      type="number"
+                      name="age"
+                      class="form-control"
+                      value="<%= contact.age %>"
+                    />
+
+                  </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <h4 class="mb-3">Contact Information</h4>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    Email
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <input
+                      type="email"
+                      name="email"
+                      class="form-control"
+                      value="<%= contact.email %>"
+                    />
+
+                  </div>
+
+                </div>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    Phone
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <input
+                      type="text"
+                      name="phone"
+                      class="form-control"
+                      value="<%= contact.phone %>"
+                    />
+
+                  </div>
+
+                </div>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    Address
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <textarea
+                      name="address"
+                      rows="3"
+                      class="form-control"
+                    ><%= contact.address %></textarea>
+
+                  </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <h4 class="mb-3">Profile Image</h4>
+
+                <div class="row my-3">
+
+                  <label class="col-md-3 col-form-label">
+                    Upload Image
+                  </label>
+
+                  <div class="col-md-9">
+
+                    <input
+                      type="file"
+                      name="profileImage"
+                      class="form-control"
+                    />
+
+                  </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="row mb-0">
+
+                  <div class="col-md-9 offset-md-3">
+
+                    <button type="submit" class="btn btn-primary">
+                      Update
+                    </button>
+
+                    <a href="/" class="btn btn-outline-secondary">
+                      Cancel
+                    </a>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+
+</html>
